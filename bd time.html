@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bangladesh Clock</title>
+    <style>
+        /* CSS Styles */
+        body {
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f8ff;
+            color: #006a4e; /* Bangladesh flag green */
+        }
+        
+        .container {
+            text-align: center;
+            background-color: white;
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 8px 16px rgba(0, 106, 78, 0.2);
+            width: 90%;
+            max-width: 600px;
+            border: 2px solid #006a4e;
+        }
+        
+        h1 {
+            margin-top: 0;
+            color: #006a4e;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        
+        .flag {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+        
+        .flag-circle {
+            width: 100px;
+            height: 100px;
+            background-color: #f42a41; /* Bangladesh flag red */
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .time {
+            font-size: 3.5rem;
+            font-weight: bold;
+            margin: 1rem 0;
+            color: #006a4e;
+        }
+        
+        .date {
+            font-size: 1.8rem;
+            margin: 1rem 0;
+            color: #006a4e;
+        }
+        
+        .timezone {
+            font-size: 1.2rem;
+            margin-top: 1.5rem;
+            color: #666;
+        }
+        
+        .details {
+            margin-top: 2rem;
+            padding-top: 1.5rem;
+            border-top: 1px solid #ddd;
+            font-size: 1rem;
+            color: #555;
+        }
+        
+        @media (max-width: 600px) {
+            .time {
+                font-size: 2.5rem;
+            }
+            .date {
+                font-size: 1.4rem;
+            }
+            h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Bangladesh Time</h1>
+        
+        <div class="flag">
+            <div class="flag-circle"></div>
+        </div>
+        
+        <div class="time" id="time">00:00:00</div>
+        <div class="date" id="date">Day, Month DD, YYYY</div>
+        <div class="timezone">Bangladesh Standard Time (BST) • UTC+6</div>
+        
+        <div class="details">
+            <p>Current time in Dhaka, Chittagong, Khulna, and all of Bangladesh</p>
+        </div>
+    </div>
+
+    <script>
+        // Function to update time and date
+        function updateBangladeshTime() {
+            // Create date object for current time
+            const now = new Date();
+            
+            // Convert to Bangladesh time (UTC+6)
+            const offset = 6 * 60; // Bangladesh is UTC+6
+            const bdTime = new Date(now.getTime() + offset * 60000);
+            
+            // Format time
+            const hours = bdTime.getUTCHours().toString().padStart(2, '0');
+            const minutes = bdTime.getUTCMinutes().toString().padStart(2, '0');
+            const seconds = bdTime.getUTCSeconds().toString().padStart(2, '0');
+            const timeString = `${hours}:${minutes}:${seconds}`;
+            
+            // Format date
+            const options = { 
+                weekday: 'long', 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            };
+            const dateString = bdTime.toLocaleDateString('en-US', options);
+            
+            // Update the DOM
+            document.getElementById('time').textContent = timeString;
+            document.getElementById('date').textContent = dateString;
+        }
+        
+        // Update time immediately and then every second
+        updateBangladeshTime();
+        setInterval(updateBangladeshTime, 1000);
+        
+        // Display Bangladesh time zone info
+        const bdTimeZoneInfo = () => {
+            const options = {
+                timeZone: 'Asia/Dhaka',
+                timeZoneName: 'long',
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            };
+            console.log(new Date().toLocaleString('en-US', options));
+        };
+    </script>
+</body>
+</html>
